@@ -52,5 +52,7 @@ http://127.0.0.1:5000
 * **Repository:** `.gitignore` hinzugefügt, um lokale Entwicklungsdatenbanken (`*.db`) und Python-Cache (`__pycache__`) aus der Versionsverwaltung auszuschließen.
 
 **Version**: 1.4.0
-**Letzte Aktualisierung**: 21. November 2026
+
+**Letzte Aktualisierung**: 4. Dezember 2026
+
 **Entwicklung und Wartung**: Cosmo Caruso
