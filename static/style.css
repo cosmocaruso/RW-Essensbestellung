@@ -427,3 +427,73 @@ tr:last-child td {
         min-height: 46px;
     }
 }
+
+/* ==========================================================================
+   BESTÄTIGUNGS-POPUP (MODAL)
+   ========================================================================== */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 45, 91, 0.45);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal-overlay.is-open {
+    display: flex;
+}
+
+.modal-box {
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    max-width: 460px;
+    width: 100%;
+    padding: 1.75rem;
+    text-align: left;
+}
+
+.modal-box h2 {
+    font-size: 1.25rem;
+    color: var(--accent-blue-text);
+    margin-bottom: 0.75rem;
+}
+
+.modal-box p {
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+}
+
+.modal-warning {
+    font-size: 0.875rem !important;
+    color: var(--text-muted) !important;
+    background-color: var(--neutral-light-bg);
+    border-left: 3px solid #c53030;
+    padding: 0.6rem 0.85rem;
+    margin-bottom: 1.25rem !important;
+}
+
+form.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--gap-sm);
+    margin-bottom: 0;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+}
+
+.danger-button {
+    background-color: #c53030;
+    color: var(--surface-white);
+}
+
+.danger-button:hover {
+    background-color: #9b2c2c;
+}
