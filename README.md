@@ -5,7 +5,7 @@ Interne Webanwendung für die **Ruhesitz Wetterstein gGmbH** zur Erfassung, Verw
 ## Funktionsumfang
 - **Für Pflegekräfte**: Strukturierte und intuitive Erfassung der Essenswünsche, mit detaillierten Auswahl- und Zusatzoptionen sowie separaten Hinweisfeldern.
 - **Für die Küche**: Automatische Berechnung der gesamten Essenswünsche für das gewählte Datum automatisch nach Menü und Mahlzeit. Übersichtliche Liste mit Bewohnername, Essenswunsch und Zimmer mit direkter Druckfunktion.
-- **Für die Verwaltung**: Einfaches Eintragen und Löschen von Bewohern. Relationales Datenmodell, inklusiver einfacher Backup-Möglichkeit.
+- **Für die Verwaltung**: Einfaches Eintragen und Löschen von Bewohnern. Relationales Datenmodell, inklusiver einfacher Backup-Möglichkeit.
 
 ## Einblicke in die Anwendung
 <img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/a3f2ebdd-f654-43c9-b12f-5c0d33e7ff77" />
