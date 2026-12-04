@@ -50,10 +50,6 @@ http://127.0.0.1:5000
 
 ### Version 1.4.1 *(WIP)* – *Dezember 2026*
 - **Bestätigungs-Popup beim Löschen von Bewohnern:** In der Verwaltung erscheint vor dem Entfernen eines Bewohners ein Sicherheits-Modal mit Name und Zimmernummer, um versehentliches Löschen von Stammdaten und zugehörigen Bestellungen zu verhindern (inkl. Umstellung der Lösch-Route auf `POST`).
-- **Auslagerung der SQL-Dateien:** Sämtliche Inline-SQL-Queries wurden aus `app.py` entfernt und übersichtlich unter `database/sql/queries/` abgelegt.
-- **Trennung von Mittag- und Abendessen:** Separate Hinweisfelder sowie getrennte Zusatzoptionen (wie z. B. „halbe Portion“ oder „ohne Suppe“) sind vorhanden. Zudem erscheinen Bewohner, bei denen „Kein Essen“ ausgewählt wurde, nicht mehr in der jeweiligen Küchenübersicht (Mittag/Abend) des entsprechenden Tages.
-- **Architektur:** Einführung des `database/`-Pakets inkl. `database.py` für die zentrale Verwaltung von Verbindungen, Schema-Initialisierung (`database/sql/schema/`) und der Hilfsfunktion `load_sql()`.
-- **Repository:** `.gitignore` hinzugefügt, um lokale Entwicklungsdatenbanken (`*.db`) und Python-Cache (`__pycache__`) aus der Versionsverwaltung auszuschließen.
 
 **Version**: 1.4.1 *(WIP)*
 
