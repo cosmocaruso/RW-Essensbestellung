@@ -50,7 +50,7 @@ http://127.0.0.1:5000
 
 ### Version 1.5.0 *(WIP)* – *Dezember 2026*
 - **Bestätigungs-Popup beim Löschen von Bewohnern:** In der Verwaltung erscheint vor dem Entfernen eines Bewohners ein Sicherheits-Modal mit Name und Zimmernummer, um versehentliches Löschen von Stammdaten und zugehörigen Bestellungen zu verhindern (inkl. Umstellung der Lösch-Route auf `POST`).
-- **Benutzerhandbuch und Praxisleitfaden::** Auf der Startseite existiert eine neue Kachel, über die Sie ein Benutzerhandbuch herunterladen können. Es hilft Mitarbeitern dabei sich in die Anwendung einzuarbeiten oder Fragen zu klären.
+- **Benutzerhandbuch und Praxisleitfaden:** Auf der Startseite existiert eine neue Kachel, über die Sie ein Benutzerhandbuch herunterladen können. Es hilft Mitarbeitern dabei sich in die Anwendung einzuarbeiten oder Fragen zu klären.
 **Version**: 1.5.0 *(WIP)*
 
 **Letzte Aktualisierung**: 7. Dezember 2026
