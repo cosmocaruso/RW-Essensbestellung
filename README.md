@@ -8,7 +8,7 @@ Interne Webanwendung für die **Ruhesitz Wetterstein gGmbH** zur Erfassung, Verw
 - **Für die Verwaltung**: Einfaches Eintragen und Löschen von Bewohnern (inkl. Sicherheitsabfrage). Relationales Datenmodell, inklusive einfacher Backup-Möglichkeit.
 
 ## Benutzerhandbuch
-[Anleitung als PDF](Benutzerhandbuch-Essenswunscherfassung-1.4.0.pdf)
+[Benutzerhandbuch herunterladen](Benutzerhandbuch-Essenswunscherfassung-1.4.0.pdf)
 
 ## Einblicke in die Anwendung
 <img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/a3f2ebdd-f654-43c9-b12f-5c0d33e7ff77" />
