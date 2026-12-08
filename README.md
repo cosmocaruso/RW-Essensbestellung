@@ -5,7 +5,7 @@ Interne Webanwendung für die **Ruhesitz Wetterstein gGmbH** zur Erfassung, Verw
 ## Funktionsumfang
 - **Für Pflegekräfte**: Strukturierte und intuitive Erfassung der Essenswünsche, mit detaillierten Auswahl- und Zusatzoptionen sowie separaten Hinweisfeldern.
 - **Für die Küche**: Automatische Berechnung der gesamten Essenswünsche für das gewählte Datum nach Menü und Mahlzeit. Übersichtliche Liste mit Bewohnername, Essenswunsch und Zimmer mit direkter Druckfunktion.
-- **Für die Verwaltung**: Einfaches Eintragen und Löschen von Bewohnern (inkl. Sicherheitsabfrage). Relationales Datenmodell, inklusive einfacher Backup-Möglichkeit.
+- **Für die Verwaltung**: Einfaches Eintragen und Löschen von Bewohnern. Relationales Datenmodell, inklusive einfacher Backup-Möglichkeit.
 
 ## Benutzerhandbuch
 [Benutzerhandbuch herunterladen](Benutzerhandbuch-Essenswunscherfassung-1.4.0.pdf)
@@ -32,10 +32,8 @@ Interne Webanwendung für die **Ruhesitz Wetterstein gGmbH** zur Erfassung, Verw
 ```bash
 pip install -r requirements.txt
 ```
-
-#### 2. Bestehende .db-Datei kopieren
-Kopieren Sie die vorhandene `.db`-Datei aus dem bisherigen Anwendungsordner in das neue Projektverzeichnis (auf derselben Ebene wie die `app.py`), damit alle gespeicherten Bewohner- und Bestelldaten erhalten bleiben. *(Bei einer kompletten Neuinstallation entfällt dieser Schritt – die Datenbank wird beim Start automatisch angelegt.)*
-
+#### 2. Bestehende .db Datei kopieren
+Kopieren Sie die vorhandene .db-Datei aus dem bisherigen Anwendungsordner in das neue Projektverzeichnis in den Unterordner database, damit alle gespeicherten Bewohner- und Bestelldaten erhalten bleiben. (Bei einer kompletten Neuinstallation entfällt dieser Schritt natürlich, die Datenbank wird automatisch angelegt.)
 #### 3. Anwendung starten
 ```bash
 python app.py
