@@ -54,6 +54,6 @@ http://127.0.0.1:5000
 - **Benutzerhandbuch und Praxisleitfaden:** Auf der Startseite existiert eine neue Kachel, über die Sie ein Benutzerhandbuch herunterladen können. Es hilft Mitarbeitern dabei sich in die Anwendung einzuarbeiten oder Fragen zu klären.
 
 ---
-**Version**: 1.5.0 *(WIP)*
-**Letzte Aktualisierung**: 8. Dezember 2026
+**Version**: 1.5.0 *(WIP)*<br>
+**Letzte Aktualisierung**: 8. Dezember 2026<br>
 **Entwicklung und Wartung**: Cosmo Caruso
