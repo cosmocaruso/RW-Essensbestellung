@@ -56,13 +56,58 @@
                     <span class="resident-name"> {{ resident.name }} </span>                     
                     <div class="resident-details"> {{ resident.station }} | Zimmer {{ resident.room }} </div>
                 </div>
-                <a href="/administration/delete/{{ resident.residentID }}" class="change-button" >
+                <button type="button"
+                        class="change-button"
+                        onclick="openDeleteModal('{{ resident.residentID }}', '{{ resident.name }}', '{{ resident.room }}')">
                     Bewohner entfernen ↩
-                </a>
+                </button>
             </li>
         {% endfor %}
     </ul>
 </div>
+<!-- Bestätigungs-Popup (Modal) -->
+<div id="deleteModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h2 id="modalTitle">Bewohner wirklich entfernen?</h2>
+        <p id="modalText"></p>
+        <p class="modal-warning">Hinweis: Alle gespeicherten Essensbestellungen dieses Bewohners werden ebenfalls unwiderruflich gelöscht.</p>
+
+        <form id="deleteForm" method="POST" action="" class="modal-actions">
+            <button type="button" class="secondary" onclick="closeDeleteModal()">Abbrechen</button>
+            <button type="submit" class="danger-button">Endgültig löschen</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const deleteModal = document.getElementById("deleteModal");
+    const modalText = document.getElementById("modalText");
+    const deleteForm = document.getElementById("deleteForm");
+
+    function openDeleteModal(residentId, residentName, residentRoom) {
+        modalText.innerHTML = `Möchten Sie <strong>${residentName}</strong> (Zimmer ${residentRoom}) wirklich aus dem System entfernen?`;
+        deleteForm.action = `/administration/delete/${residentId}`;
+        deleteModal.classList.add("is-open");
+        deleteModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDeleteModal() {
+        deleteModal.classList.remove("is-open");
+        deleteModal.setAttribute("aria-hidden", "true");
+    }
+
+    deleteModal.addEventListener("click", function (event) {
+        if (event.target === deleteModal) {
+            closeDeleteModal();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && deleteModal.classList.contains("is-open")) {
+            closeDeleteModal();
+        }
+    });
+</script>
 
 </body>
 </html>

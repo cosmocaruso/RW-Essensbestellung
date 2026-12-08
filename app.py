@@ -297,7 +297,7 @@ def administration_add():
     return redirect("/administration")
 
 # Bewohner entfernen - GET
-@app.route("/administration/delete/<int:resident_id>")
+@app.route("/administration/delete/<int:resident_id>", methods=["POST"])
 def administration_delete(resident_id):
     with get_connection() as verbindung:
         zeiger = verbindung.cursor()
