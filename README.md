@@ -49,9 +49,15 @@ http://127.0.0.1:5000
 
 ## Changelog
 
-### Version 1.5.0 *(WIP)* – *Dezember 2026*
-- **Bestätigungs-Popup beim Löschen von Bewohnern:** In der Verwaltung erscheint vor dem Entfernen eines Bewohners ein Sicherheits-Modal mit Name und Zimmernummer, um versehentliches Löschen von Stammdaten und zugehörigen Bestellungen zu verhindern (inkl. Umstellung der Lösch-Route auf `POST`).
-- **Benutzerhandbuch und Praxisleitfaden:** Auf der Startseite existiert eine neue Kachel, über die Sie ein Benutzerhandbuch herunterladen können. Es hilft Mitarbeitern dabei sich in die Anwendung einzuarbeiten oder Fragen zu klären.
+### Version 1.5.0 - Dezember 2026
+* **Integriertes Benutzerhandbuch:** Das aktuelle Benutzerhandbuch (PDF) kann ab sofort direkt über die neue Karte Hilfe auf der Startseite heruntergeladen werden.
+* **Sicherheitsabfrage beim Löschen von Bewohnern:** In der Bewohnerverwaltung (/administration) erscheint vor dem Entfernen eines Bewohners nun ein Bestätigungs-Popup mit dem Hinweis, dass alle zugehörigen Essensbestellungen ebenfalls unwiderruflich gelöscht werden.
+
+### Version 1.4.0 - *Dezember 2026*
+- **Trennung von Mittag- und Abendessen:** Separate Hinweisfelder und Zusatzoptionen (z. B. „halbe Portion“) für Mittag- und Abendessen. Bewohner ohne ausgewählte Mahlzeit erscheinen an diesem Tag nicht mehr in der jeweiligen Küchenübersicht.
+- **Versionsanzeige:** Die aktuelle Version (`v1.4.0`) wird direkt auf der Startseite angezeigt.
+- **Datenbank- und Code-Architektur:** Auslagerung der SQL-Queries in `database/sql/queries/` sowie Einführung des `database/`-Pakets für Verbindungsverwaltung und Schema-Initialisierung.
+- **Repository:** `.gitignore` hinzugefügt (lokale Datenbanken und Cache ausgeschlossen) sowie das alte `migration.py`-Skript entfernt.
 
 ---
 **Version**: 1.5.0 *(WIP)*<br>
