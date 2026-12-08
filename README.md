@@ -7,6 +7,9 @@ Interne Webanwendung für die **Ruhesitz Wetterstein gGmbH** zur Erfassung, Verw
 - **Für die Küche**: Automatische Berechnung der gesamten Essenswünsche für das gewählte Datum nach Menü und Mahlzeit. Übersichtliche Liste mit Bewohnername, Essenswunsch und Zimmer mit direkter Druckfunktion.
 - **Für die Verwaltung**: Einfaches Eintragen und Löschen von Bewohnern (inkl. Sicherheitsabfrage). Relationales Datenmodell, inklusive einfacher Backup-Möglichkeit.
 
+## Benutzerhandbuch
+[Benutzerhandbuch herunterladen](Benutzerhandbuch-Essenswunscherfassung-1.4.0.pdf)
+
 ## Einblicke in die Anwendung
 <img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/a3f2ebdd-f654-43c9-b12f-5c0d33e7ff77" />
 <img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/d5f446f5-5d23-4d76-86c1-d48354c0d038" />
@@ -48,11 +51,11 @@ http://127.0.0.1:5000
 
 ## Changelog
 
-### Version 1.4.1 *(WIP)* – *Dezember 2026*
+### Version 1.5.0 *(WIP)* – *Dezember 2026*
 - **Bestätigungs-Popup beim Löschen von Bewohnern:** In der Verwaltung erscheint vor dem Entfernen eines Bewohners ein Sicherheits-Modal mit Name und Zimmernummer, um versehentliches Löschen von Stammdaten und zugehörigen Bestellungen zu verhindern (inkl. Umstellung der Lösch-Route auf `POST`).
+- **Benutzerhandbuch und Praxisleitfaden:** Auf der Startseite existiert eine neue Kachel, über die Sie ein Benutzerhandbuch herunterladen können. Es hilft Mitarbeitern dabei sich in die Anwendung einzuarbeiten oder Fragen zu klären.
+**Version**: 1.5.0 *(WIP)*
 
-**Version**: 1.4.1 *(WIP)*
-
-**Letzte Aktualisierung**: 4. Dezember 2026
+**Letzte Aktualisierung**: 7. Dezember 2026
 
 **Entwicklung und Wartung**: Cosmo Caruso
