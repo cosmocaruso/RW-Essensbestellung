@@ -49,7 +49,7 @@ http://127.0.0.1:5000
 
 ## Changelog
 
-### Version 1.5.0 - *Dezember 2026*
+### Version 1.5.0 - *Dezember 2026* *(WIP)*
 * **Integriertes Benutzerhandbuch:** Das aktuelle Benutzerhandbuch (PDF) kann ab sofort direkt über die neue Karte Hilfe auf der Startseite heruntergeladen werden.
 * **Sicherheitsabfrage beim Löschen von Bewohnern:** In der Bewohnerverwaltung (/administration) erscheint vor dem Entfernen eines Bewohners nun ein Bestätigungs-Popup mit dem Hinweis, dass alle zugehörigen Essensbestellungen ebenfalls unwiderruflich gelöscht werden.
 
