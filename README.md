@@ -63,5 +63,5 @@ http://127.0.0.1:5000
 
 ---
 **Version**: 1.5.0<br>
-**Letzte Aktualisierung**: 12. Dezember 2026 *(WIP)*<br>
+**Letzte Aktualisierung**: 12. Dezember 2026<br>
 **Entwicklung und Wartung**: Cosmo Caruso
