@@ -53,8 +53,13 @@
 
     <br>
     <ul>
-        <div class="list-title">
-            Bewohnerübersicht
+        <div class="list-title {% if recorded_wish_count == total_wish_count and total_wish_count > 0 %}is-complete{% endif %}">
+            <!--Fortschrittsleiste-->
+            <div class="progress-wrapper">
+                <span>Bewohnerübersicht</span>
+                <span class="status-progress">{{ recorded_wish_count }} von {{ total_wish_count }} erfasst • {{ ((recorded_wish_count / total_wish_count) * 100) | round | int if total_wish_count > 0 else 0 }}%</span>
+                <progress class="progress-bar" id="record-progress" value="{{ ((recorded_wish_count / total_wish_count) * 100) | round | int if total_wish_count > 0 else 0 }}" max="100"></progress>
+            </div>
         </div>
         {% for resident in residents %}
             <li>
