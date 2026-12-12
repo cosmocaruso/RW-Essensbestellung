@@ -13,7 +13,7 @@ Interne Webanwendung für die **Ruhesitz Wetterstein gGmbH** zur Erfassung, Verw
 ## Einblicke in die Anwendung
 <img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/9e126523-9a8a-4db9-8268-fb31594a38ba" />
 <img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/40083af0-035a-48ea-8079-dae96cdfa094" />
-<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/619f8ee9-8787-4255-984b-40080bec69d3" />
+<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/f8756885-6979-45a7-b740-ccb3b79b9ec4" />
 <img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/b590cbed-9c9d-4a79-ba8f-7142d22322af" />
 
 ## Technologie
