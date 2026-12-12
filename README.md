@@ -11,9 +11,10 @@ Interne Webanwendung für die **Ruhesitz Wetterstein gGmbH** zur Erfassung, Verw
 [Benutzerhandbuch herunterladen](Benutzerhandbuch-Essenswunscherfassung-1.4.0.pdf)
 
 ## Einblicke in die Anwendung
-<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/a3f2ebdd-f654-43c9-b12f-5c0d33e7ff77" />
-<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/d5f446f5-5d23-4d76-86c1-d48354c0d038" />
-<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/75f5220c-0134-4be1-923d-e1b4ad6a94be" />
+<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/9e126523-9a8a-4db9-8268-fb31594a38ba" />
+<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/40083af0-035a-48ea-8079-dae96cdfa094" />
+<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/c3ec3e22-8ae1-4171-8fc3-a446fd06d65a" />
+<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/b590cbed-9c9d-4a79-ba8f-7142d22322af" />
 
 ## Technologie
 | Eigenschaft | Details |
