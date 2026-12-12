@@ -50,7 +50,8 @@ http://127.0.0.1:5000
 
 ## Changelog
 
-### Version 1.5.0 - *Dezember 2026* *(WIP)*
+### Version 1.5.0 - *Dezember 2026*
+* **Fortschrittsanzeige bei der Essenswunscherfassung:** Im Kopfbereich der Bewohnerübersicht zeigt ein Fortschrittsbalken inklusive Prozentwert an, wie viele Essenswünsche für die gewählte Woche und Station bereits erfasst wurden.
 * **Integriertes Benutzerhandbuch:** Das aktuelle Benutzerhandbuch (PDF) kann ab sofort direkt über die neue Kachel Hilfe auf der Startseite heruntergeladen werden.
 * **Sicherheitsabfrage beim Löschen von Bewohnern:** In der Bewohnerverwaltung (/administration) erscheint vor dem Entfernen eines Bewohners nun ein Bestätigungs-Popup mit dem Hinweis, dass alle zugehörigen Essensbestellungen ebenfalls unwiderruflich gelöscht werden.
 
@@ -61,6 +62,6 @@ http://127.0.0.1:5000
 - **Repository:** `.gitignore` hinzugefügt (lokale Datenbanken und Cache ausgeschlossen) sowie das alte `migration.py`-Skript entfernt.
 
 ---
-**Version**: 1.5.0 *(WIP)*<br>
-**Letzte Aktualisierung**: 8. Dezember 2026 *(WIP)*<br>
+**Version**: 1.5.0<br>
+**Letzte Aktualisierung**: 12. Dezember 2026 *(WIP)*<br>
 **Entwicklung und Wartung**: Cosmo Caruso
