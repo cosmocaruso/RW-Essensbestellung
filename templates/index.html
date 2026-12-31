@@ -10,29 +10,33 @@
 </head>
 <body>
     <div class="header">
-        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo Ruhesitz Wetterstein" width="300">
         <h1>Essenswunscherfassung</h1>
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo Ruhesitz Wetterstein" width="300">
+    </div>
+    <div class="button-bar">
+        <span class="version-span">v1.5.0</span>
     </div>
     <div class="main-section">
         <div class="home-actions">
             <div class="action-card">
                 <h2>Essenswünsche</h2>
-                <a href="/entry">Essenswünsche erfassen →</a>
+                <a href="/entry">Wünsche erfassen →</a>
             </div>
             <div class="action-card">
                 <h2>Küche</h2>
-                <a href="/overview">Küchenübersicht öffnen →</a>
+                <a href="/overview">Übersicht öffnen →</a>
             </div>
             <div class="action-card">
                 <h2>Bewohnerverwaltung</h2>
                 <a href="/administration">Bewohner verwalten →</a>
             </div>
             <div class="action-card">
-                <h2>Hilfe</h2>
-                <a href="{{ url_for('static', filename='files/handbuch.pdf')}}" download="Benutzerhandbuch">Benutzerhandbuch herunterladen →</a>
+                <h2>Hilfe &amp; Feedback</h2>
+                <a href="mailto:mailto:c.caruso@ruhesitz-wetterstein.de?subject=Essenswunscherfassung%20-%20Support%20%2F%20Feedback">
+                    E-Mail senden →
+                </a>
             </div>
         </div>
-        <span class="version-span">v1.5.0</span>
     </div>  
 </body>
 </html>

@@ -57,22 +57,22 @@ body {
     font-size: 16px;
 }
 
-
 /* ==========================================================================
    HEADER, LOGO & APP-TITEL
    ========================================================================== */
 
 .header {
-    max-width: var(--max-width);
-    background-image: linear-gradient(to bottom, var(--wetterstein-blue), var(--accent-blue-text));
-    padding: 10px 15px;
+    background: var(--wetterstein-blue);
+    padding: 0.9rem 1.5rem;
     display: flex;
-    flex-direction: column;
-    gap: 20px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
 }
 
 .header img {
-    padding-top: 20px;
+    padding-top: 0;
     margin: 0 auto;
 }
 
@@ -115,7 +115,8 @@ h1 {
     text-align: left;
 }
 
-.action-card a {
+.action-card a,
+.action-card button {
     margin-top: auto;
     align-self: flex-start;
 }
@@ -195,10 +196,10 @@ li {
 
 a, button {
     font-family: inherit;
+    line-height: inherit;
     text-align: center;
     font-weight: bold;
     font-size: 15px;
-    min-height: 42px;
 
     border-radius: var(--border-radius);
     text-decoration: none;
@@ -208,11 +209,27 @@ a, button {
     display: inline-block;
     border: 2px solid transparent;
     cursor: pointer;
-    transition: background-color 0.2s ease, outline 0.1s ease;
+    
+    /* Tablet-Optimierung: kein versehentliches Markieren & kein Tap-Zoom */
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    
+    /* Weiche Übergänge inkl. Scale-Animation */
+    transition: transform 0.1s ease, background-color 0.2s ease, outline 0.1s ease;
 }
 
-a:hover, button:hover {
-    background-color: var(--hover-color);
+/* Klick-/Touch-Feedback: Button wird leicht kleiner */
+a:active, button:active {
+    transform: scale(0.97);
+}
+
+/* Hover nur auf Geräten mit Maus (verhindert "hängendes" Hover auf Tablets) */
+@media (hover: hover) {
+    a:hover, button:hover {
+        background-color: var(--hover-color);
+    }
 }
 
 /* Fokus-Zustand für Tastatur-Navigation */
@@ -233,10 +250,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .button-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
     width: 100%;
     gap: var(--gap-sm);
-    margin-bottom: 24px;
+    margin-bottom: 1.5rem;
+    background-color: var(--bg-creme);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 0.75rem 1.5rem;
 }
 
 .button-bar > a, .button-bar > button {
@@ -249,7 +275,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .button-bar > :only-child {
     min-width: fit-content;
-    flex: 1;
+    flex: 0 0 auto;
+    width: auto;
 }
 
 
@@ -346,17 +373,17 @@ table {
 }
 
 th {
-    color: var(--accent-blue-text);
-    background: var(--accent-blue-light);
+    color: var(--neutral-gray-text);
+    background: var(--neutral-gray);
     padding: 10px 15px;
     font-size: 15px;
     letter-spacing: 0.8px;
-    text-align: center;
+    text-align: left;
 }
 
 td {
     padding: 14px 16px;
-    text-align: center;
+    text-align: left;
     font-size: 15px;
     color: var(--text-dark);
 }
@@ -427,6 +454,15 @@ tr:last-child td {
     form button {
         font-size: 1rem;
         min-height: 46px;
+    }
+
+    .header h1 {
+        font-size: 1.35rem;
+        line-height: 1.3;
+    }
+
+    .filter-form #week-selection {
+        flex: 1 1 100%;
     }
 }
 

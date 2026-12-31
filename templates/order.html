@@ -23,6 +23,44 @@
 
         table {
             width: 100%;
+            table-layout: fixed;
+        }
+
+        th:first-child,
+        td:first-child {
+            width: 140px;
+        }
+
+        th:nth-child(2),
+        td:nth-child(2),
+        th:nth-child(3),
+        td:nth-child(3) {
+            width: calc((100% - 140px) / 2); /* Mittag- & Abendessen exakt gleich breit */
+        }
+
+        /* 2. Modifier-Buttons (Halbe Portion, Ohne Suppe, Kein Dessert) sauber anordnen */
+        .modifier-group {
+            display: flex;
+            flex-wrap: wrap !important;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .modifier-pill {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 6px 8px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--neutral-light-bg);
+            font-size: 12px;
+            white-space: nowrap;
+            flex: 1 1 calc(50% - 6px);
+            cursor: pointer;
+            user-select: none;
+            touch-action: manipulation;
         }
 
         td {
@@ -34,22 +72,90 @@
             display: block;
             margin-bottom: 6px;
         }
+        /* Zellen bündig und aufgeräumt */
+        table td {
+            text-align: left;
+            vertical-align: top;
+            padding: 14px;
+        }
+
+        .option-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        /* Große, gut treffbare Touch-Buttons */
+        .option-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--surface-white);
+            cursor: pointer;
+            font-size: 14px;
+            user-select: none;
+            touch-action: manipulation;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .option-pill:active,
+        .modifier-pill:active {
+            transform: scale(0.97);
+        }
+
+        /* Überschreibt das globale "form span { font-weight: bold; }" aus der style.css */
+        .option-pill span,
+        .modifier-pill span {
+            font-weight: normal;
+        }
+
+        /* Verhindert den Zeilenumbruch bei "Kein Essen" */
+        .option-pill {
+            white-space: nowrap;
+        }
+
+
+        /* Ausgewählte Option direkt farblich hervorheben */
+        .option-pill:has(input:checked) {
+            background: var(--accent-blue-light);
+            border-color: var(--wetterstein-blue);
+            color: var(--accent-blue-text);
+        }
+
+        .modifier-pill:has(input:checked) {
+            background: var(--status-pending-bg);
+            border-color: var(--accent-blue-text);
+            color: var(--text-dark);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 60px;
+        }
+
     </style>
 </head>
 
 <body>
     <div class="header">
-        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo Ruhesitz Wetterstein" width="300">
         <h1>Bestellung eintragen für {{ resident.name }} (Zimmer {{ resident.room }})</h1>
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo Ruhesitz Wetterstein" width="300">
     </div>
-    <div class="main-section">
     <div class="button-bar">
         <a href="/entry?week_start={{ selected_week }}&station={{ request.args.get('station') }}&status={{ request.args.get('status') }}" class="secondary">
             ← Zurück
         </a>
+        <button type="submit" form="order-form">
+            Essenswunsch speichern ↩
+        </button>
     </div>
+    <div class="main-section">
     <br>
-    <form method="POST">
+    <form id="order-form" method="POST">
         <input type="hidden" name="week_start" value="{{ selected_week }}">
         <input type="hidden" name="station" value="{{ request.args.get('station', '') }}">
         <input type="hidden" name="status" value="{{ request.args.get('status', '') }}">
@@ -66,92 +172,91 @@
             <tbody>
             {% for day in days %}
                 <tr>
-
                     <td>
                         <strong>{{ day.day_name }}</strong>
                         <small>{{ day.date_de }}</small>
                         <input type="hidden" name="date_{{ day.index }}" value="{{ day.date_str }}">
                     </td>
-
                     <td>
-                        <label>
-                            <input type="radio" name="lunch_{{ day.index }}" value="Menü 1" {% if day.saved_lunch == 'Menü 1' %}checked{% endif %} required>
-                            Menü 1
-                        </label><br>
-                        <label>
-                            <input type="radio" name="lunch_{{ day.index }}" value="Menü 2" {% if day.saved_lunch == 'Menü 2' %}checked{% endif %}>
-                            Menü 2
-                        </label><br>
-                        <label>
-                            <input type="radio" name="lunch_{{ day.index }}" value="Kein Essen" {% if day.saved_lunch == 'Kein Essen' %}checked{% endif %}>
-                            Kein Essen
-                        </label>
-                        <br>
-                        <label>
-                            <input type="radio" name="lunch_{{ day.index }}" value="Restaurant" {% if day.saved_lunch == 'Restaurant' %}checked{% endif %}>
-                            Restaurant
-                        </label>
-                        <br>
-                        <label>
-                            <input type="checkbox" name="half_portion_lunch_{{ day.index }}" value="Ja" {% if day.saved_lunch_half_portion %}checked{% endif %}>
-                            Halbe Portion
-                        </label>
-                        <br>
-                        <label>
-                            <input type="checkbox" name="no_soup_lunch_{{ day.index }}" value="Ja" {% if day.saved_lunch_no_soup %}checked{% endif %}>
-                            Ohne Suppe
-                        </label>
-                        <br>
-                        <label>
-                            <input type="checkbox" name="no_dessert_{{ day.index }}" value="Ja" {% if day.saved_no_dessert %}checked{% endif %}>
-                            Kein Dessert
-                        </label>
-                        <br>
+                        <div class="option-group">
+                            <label class="option-pill">
+                                <input type="radio" name="lunch_{{ day.index }}" value="Menü 1" {% if day.saved_lunch == 'Menü 1' %}checked{% endif %} required>
+                                <span>Menü 1</span>
+                            </label>
+                            <label class="option-pill">
+                                <input type="radio" name="lunch_{{ day.index }}" value="Menü 2" {% if day.saved_lunch == 'Menü 2' %}checked{% endif %}>
+                                <span>Menü 2</span>
+                            </label>
+                            <label class="option-pill">
+                                <input type="radio" name="lunch_{{ day.index }}" value="Kein Essen" {% if day.saved_lunch == 'Kein Essen' %}checked{% endif %}>
+                                <span>Kein Essen</span>
+                            </label>
+                            <label class="option-pill">
+                                <input type="radio" name="lunch_{{ day.index }}" value="Restaurant" {% if day.saved_lunch == 'Restaurant' %}checked{% endif %}>
+                                <span>Restaurant</span>
+                            </label>
+                        </div>
+
+                        <div class="modifier-group">
+                            <label class="modifier-pill">
+                                <input type="checkbox" name="half_portion_lunch_{{ day.index }}" value="Ja" {% if day.saved_lunch_half_portion %}checked{% endif %}>
+                                <span>Halbe Portion</span>
+                            </label>
+                            <label class="modifier-pill">
+                                <input type="checkbox" name="no_soup_lunch_{{ day.index }}" value="Ja" {% if day.saved_lunch_no_soup %}checked{% endif %}>
+                                <span>Ohne Suppe</span>
+                            </label>
+                            <label class="modifier-pill">
+                                <input type="checkbox" name="no_dessert_{{ day.index }}" value="Ja" {% if day.saved_no_dessert %}checked{% endif %}>
+                                <span>Kein Dessert</span>
+                            </label>
+                        </div>
+
                         <textarea
                             id="lunch_notes_{{ day.index }}"
                             name="lunch_notes_{{ day.index }}"
                             aria-label="Hinweise Mittagessen"
-                            rows="4"
-                            cols="20"
+                            rows="2"
                             placeholder="z.B. keine Nüsse, laktosefrei..."
                         >{{ day.saved_lunch_notes }}</textarea>
                     </td>
 
                     <td>
-                        <label>
-                            <input type="radio" name="dinner_{{ day.index }}" value="Menü 1" {% if day.saved_dinner == 'Menü 1' %}checked{% endif %} required>
-                            Menü 1
-                        </label><br>
-                        <label>
-                            <input type="radio" name="dinner_{{ day.index }}" value="Menü 2" {% if day.saved_dinner == 'Menü 2' %}checked{% endif %}>
-                            Menü 2
-                        </label><br>
-                        <label>
-                            <input type="radio" name="dinner_{{ day.index }}" value="Kein Essen" {% if day.saved_dinner == 'Kein Essen' %}checked{% endif %}>
-                            Kein Essen
-                        </label>
-                        <br>
-                        <label>
-                            <input type="radio" name="dinner_{{ day.index }}" value="Restaurant" {% if day.saved_dinner == 'Restaurant' %}checked{% endif %}>
-                            Restaurant
-                        </label>
-                        <br>
-                        <label>
-                            <input type="checkbox" name="half_portion_dinner_{{ day.index }}" value="Ja" {% if day.saved_dinner_half_portion %}checked{% endif %}>
-                            Halbe Portion
-                        </label>
-                        <br>
-                        <label>
-                            <input type="checkbox" name="no_soup_dinner_{{ day.index }}" value="Ja" {% if day.saved_dinner_no_soup %}checked{% endif %}>
-                            Ohne Suppe
-                        </label>
-                        <br>
+                        <div class="option-group">
+                            <label class="option-pill">
+                                <input type="radio" name="dinner_{{ day.index }}" value="Menü 1" {% if day.saved_dinner == 'Menü 1' %}checked{% endif %} required>
+                                <span>Menü 1</span>
+                            </label>
+                            <label class="option-pill">
+                                <input type="radio" name="dinner_{{ day.index }}" value="Menü 2" {% if day.saved_dinner == 'Menü 2' %}checked{% endif %}>
+                                <span>Menü 2</span>
+                            </label>
+                            <label class="option-pill">
+                                <input type="radio" name="dinner_{{ day.index }}" value="Kein Essen" {% if day.saved_dinner == 'Kein Essen' %}checked{% endif %}>
+                                <span>Kein Essen</span>
+                            </label>
+                            <label class="option-pill">
+                                <input type="radio" name="dinner_{{ day.index }}" value="Restaurant" {% if day.saved_dinner == 'Restaurant' %}checked{% endif %}>
+                                <span>Restaurant</span>
+                            </label>
+                        </div>
+
+                        <div class="modifier-group">
+                            <label class="modifier-pill">
+                                <input type="checkbox" name="half_portion_dinner_{{ day.index }}" value="Ja" {% if day.saved_dinner_half_portion %}checked{% endif %}>
+                                <span>Halbe Portion</span>
+                            </label>
+                            <label class="modifier-pill">
+                                <input type="checkbox" name="no_soup_dinner_{{ day.index }}" value="Ja" {% if day.saved_dinner_no_soup %}checked{% endif %}>
+                                <span>Ohne Suppe</span>
+                            </label>
+                        </div>
+
                         <textarea
                             id="dinner_notes_{{ day.index }}"
                             name="dinner_notes_{{ day.index }}"
                             aria-label="Hinweise Abendessen"
-                            rows="4"
-                            cols="20"
+                            rows="2"
                             placeholder="z.B. keine Nüsse, laktosefrei..."
                         >{{ day.saved_dinner_notes }}</textarea>
                     </td>
@@ -159,14 +264,88 @@
             {% endfor %}
             </tbody>
         </table>
-
-        <div class="button-bar">
-            <button type="submit">
-            Essenswunsch speichern ↩
-            </button>
-        </div>
     </form>
     <br>
 </div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("order-form");
+    if (!form) return;
+
+    // Eindeutiger Schlüssel pro Bewohner & Woche
+    const weekStart = form.querySelector('input[name="week_start"]')?.value || "";
+    const draftKey = `essenswunsch_draft_${window.location.pathname}_${weekStart}`;
+
+    // Hinweis-Banner direkt über dem Formular einfügen
+    const statusBanner = document.createElement("div");
+    statusBanner.style.cssText =
+        "display:none; background:#fff3cd; color:#664d03; border:1px solid #ffecb5; padding:12px 16px; border-radius:6px; margin-bottom:16px; font-size:0.95rem;";
+    statusBanner.textContent =
+        "Hinweis: Ein nicht gesendeter Entwurf wurde lokal aus dem Browser wiederhergestellt. Bitte prüfen und speichern.";
+    form.parentNode.insertBefore(statusBanner, form);
+
+    // 1. Gespeicherten Entwurf beim Laden wiederherstellen
+    const savedRaw = localStorage.getItem(draftKey);
+    if (savedRaw) {
+        try {
+            const savedData = JSON.parse(savedRaw);
+            Object.entries(savedData).forEach(([name, value]) => {
+                const elements = form.querySelectorAll(`[name="${name}"]`);
+                elements.forEach(el => {
+                    if (el.type === "checkbox") {
+                        el.checked = Boolean(value);
+                    } else if (el.type === "radio") {
+                        el.checked = (el.value === value);
+                    } else {
+                        el.value = value;
+                    }
+                });
+            });
+            statusBanner.style.display = "block";
+        } catch (e) {
+            console.warn("Entwurf konnte nicht gelesen werden:", e);
+        }
+    }
+
+    // 2. Bei jeder Änderung automatisch lokal im Browser speichern
+    const saveDraft = () => {
+        const data = {};
+        form.querySelectorAll("input, select, textarea").forEach(el => {
+            if (!el.name || el.type === "hidden") return;
+            if (el.type === "checkbox") {
+                data[el.name] = el.checked;
+            } else if (el.type === "radio") {
+                if (el.checked) data[el.name] = el.value;
+            } else {
+                data[el.name] = el.value;
+            }
+        });
+        localStorage.setItem(draftKey, JSON.stringify(data));
+    };
+
+    form.addEventListener("input", saveDraft);
+    form.addEventListener("change", saveDraft);
+
+    // 3. Beim Absenden per fetch senden – Entwurf NUR löschen, wenn der Server OK meldet
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+            const response = await fetch(form.action || window.location.href, {
+                method: "POST",
+                body: new FormData(form)
+            });
+
+            if (response.ok) {
+                localStorage.removeItem(draftKey);
+                window.location.href = response.url;
+            } else {
+                alert("Speichern fehlgeschlagen (Server-Fehler). Ihre Eingaben bleiben lokal gesichert.");
+            }
+        } catch (err) {
+            alert("Keine Verbindung zum Server! Ihre Eingaben sind lokal gespeichert – bitte erneut auf „Essenswunsch speichern“ klicken, sobald wieder Netz da ist.");
+        }
+    });
+});
+</script>
 </body>
 </html>
