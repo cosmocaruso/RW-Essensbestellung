@@ -11,9 +11,9 @@ Interne Webanwendung für die **Ruhesitz Wetterstein gGmbH** zur Erfassung, Verw
 <!-- Screenshot 1 (PC): Startseite (/) mit allen 4 Kacheln inkl. "Support & Feedback" und Versionsanzeige v1.5.0 -->
 <img width="1920" height="1020" alt="grafik" src="https://github.com/user-attachments/assets/f7e27519-4761-45f5-b315-9e96299347fd" />
 <!-- Screenshot 2 (Tablet oder PC): Bewohnerübersicht / Essenswünsche (/entry) inkl. neuem Fortschrittsbalken oben -->
-<img width="1920" height="1020" alt="grafik" src="https://github.com/user-attachments/assets/d64da436-3e4e-4bfa-ad51-324b510b4fe7" />
+<img width="1920" height="1020" alt="grafik" src="https://github.com/user-attachments/assets/05d8e7f7-3b14-445c-90b6-c57b42530a5e" />
 <!-- Screenshot 3 (Tablet): Bestellseite (/order/...) mit den Auswahl- & Zusatzoptionen für Mittag- und Abendessen -->
-
+<img width="1200" height="1941" alt="grafik" src="https://github.com/user-attachments/assets/d3f68894-e43e-4aa6-adc0-459a7613a82a" />
 <!-- Screenshot 4 (PC): Küchenübersicht (/kitchen) mit Tagesauswertung und Liste nach Station/Zimmer -->
 <img width="1920" height="1020" alt="grafik" src="https://github.com/user-attachments/assets/57738629-43ea-4305-b8d6-0d106274d314" />
 <!-- Screenshot 5 (PC): Bewohnerverwaltung (/administration) mit geöffnetem Lösch-Bestätigungs-Popup -->
