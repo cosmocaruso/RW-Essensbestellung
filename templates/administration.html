@@ -10,8 +10,11 @@
 </head>
 <body>
     <div class="header">
-        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo Ruhesitz Wetterstein" width="300">
         <h1>Bewohner verwalten</h1>
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo Ruhesitz Wetterstein" width="300">
+    </div>
+    <div class="button-bar">
+        <a class="secondary" href="/">← Zurück</a>
     </div>
 
     <div class="main-section">
@@ -41,29 +44,33 @@
 
         <button type="submit">Hinzufügen ↩ </button>
     </form>
-
-    <div class="button-bar">
-    <a class="secondary" href="/">← Zurück</a>
-    </div>
     <br>
-    <ul>
-        <div class="list-title">
-            Bewohnerübersicht
-        </div>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Station</th>
+            <th>Zimmer</th>
+            <th></th>
+        </tr>
         {% for resident in residents %}
-            <li>
-                <div class="resident-information">
-                    <span class="resident-name"> {{ resident.name }} </span>                     
-                    <div class="resident-details"> {{ resident.station }} | Zimmer {{ resident.room }} </div>
-                </div>
+        <tr>
+            <td>{{ resident.name }}</td>
+            <td>{{ resident.station }}</td>
+            <td>{{ resident.room }}</td>
+            <td>
                 <button type="button"
-                        class="change-button"
-                        onclick="openDeleteModal('{{ resident.residentID }}', '{{ resident.name }}', '{{ resident.room }}')">
+                    class="change-button"
+                    onclick="openDeleteModal('{{ resident.residentID }}', '{{ resident.name }}', '{{ resident.room }}')">
                     Bewohner entfernen ↩
                 </button>
-            </li>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">Noch keine Bewohner angelegt.</td>
+        </tr>
         {% endfor %}
-    </ul>
+    </table>
 </div>
 <!-- Bestätigungs-Popup (Modal) -->
 <div id="deleteModal" class="modal-overlay" aria-hidden="true">

@@ -10,8 +10,11 @@
 </head>
 <body>
     <div class="header">
-        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo Ruhesitz Wetterstein" width="300">
         <h1>Essenswünsche erfassen</h1>
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo Ruhesitz Wetterstein" width="300">
+    </div>
+    <div class="button-bar">
+        <a class="secondary" href="/">← Zur Startseite</a>
     </div>
     <div class="main-section">
     <form method="GET" action="/entry" class="filter-form" onchange="this.submit()">
@@ -47,10 +50,6 @@
         </div>
     </form>
 
-    <div class="button-bar">
-        <a class="secondary" href="/">← Zur Startseite</a>
-    </div>
-
     <br>
     <ul>
         <div class="list-title {% if recorded_wish_count == total_wish_count and total_wish_count > 0 %}is-complete{% endif %}">
@@ -64,16 +63,15 @@
         {% for resident in residents %}
             <li>
                 <div class="resident-information">
-                    <span class="resident-name"> {{ resident.name }} </span>                     
+                    <span class="resident-name">{{ resident.name }}</span>
+                    <div class="resident-details">
+                    {{ resident.station }}
+                    | Zimmer {{ resident.room }}
                     {% if resident.done %}
                         <span class="status-finished">✓ Bestellung erfasst</span>
                     {% else %}
                         <span class="status-pending">○ Bestellung offen</span>
                     {% endif %}
-                    <div class="resident-details">
-                    {{ resident.station }}
-                    
-                    | Zimmer {{ resident.room }}
                     </div>
                 </div>
                     {% if resident.done %}

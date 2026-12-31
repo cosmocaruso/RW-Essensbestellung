@@ -71,8 +71,13 @@
 </head>
 <body>
 <div class="header">
-    <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo Ruhesitz Wetterstein" width="300">
     <h1>Küchenübersicht - {{ date_filter.split('-')[2] }}.{{ date_filter.split('-')[1] }}.{{ date_filter.split('-')[0] }}</h1>
+    <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo Ruhesitz Wetterstein" width="300">
+</div>
+<div class="button-bar">
+    <a href="/" class="secondary">← Zur Startseite</a>
+    <a onclick="event.preventDefault(); druckeMittagessen();">Mittagessen drucken</a>
+    <a onclick="event.preventDefault(); druckeAbendessen();">Abendessen drucken</a>
 </div>
 <div class="main-section">
     <form method="GET" action="/overview" class="filter-form" onchange="event.preventDefault(); this.closest('form').submit();">
@@ -81,11 +86,6 @@
             <input type="date" id="date" name="date" value="{{ date_filter }}">
         </div>
     </form>
-    <div class="button-bar">
-        <a href="/" class="secondary">← Zur Startseite</a>
-        <a onclick="event.preventDefault(); druckeMittagessen();">Mittagessen drucken ↩</a>
-        <a onclick="event.preventDefault(); druckeAbendessen();">Abendessen drucken ↩</a>
-    </div>
     <br>
     <div class="lunch-section">
         <h2>Mittagessen</h2>
